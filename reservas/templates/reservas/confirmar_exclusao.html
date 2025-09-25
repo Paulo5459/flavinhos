@@ -1,0 +1,17 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Confirmar Exclusão{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 text-center">
+        <h1 class="card-title text-danger">Excluir Reserva</h1>
+        <p class="lead">Tem certeza que deseja excluir a reserva do cliente **{{ reserva.cliente.nome }}** para a data **{{ reserva.data_evento|date:"d/m/Y" }}**?</p>
+        <hr>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+            <a href="{% url 'lista_reservas' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

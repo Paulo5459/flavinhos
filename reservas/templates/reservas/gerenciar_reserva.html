@@ -1,0 +1,20 @@
+<div class="col-md-4">
+    <div class="card mb-4">
+        <div class="card-header">
+            Status do Pagamento
+        </div>
+        <div class="card-body">
+            {% if reserva.sinal_pago < reserva.valor_total %}
+                <p class="text-warning">Pagamento Pendente</p>
+                <p>Valor total: R$ {{ reserva.valor_total|floatformat:2 }}</p>
+                <p>Sinal pago: R$ {{ reserva.sinal_pago|floatformat:2 }}</p>
+                <form action="{% url 'pagar_pendencia_reserva' reserva.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success btn-block mt-3">Marcar como Pago</button>
+                </form>
+            {% else %}
+                <p class="text-success">Pagamento Concluído</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

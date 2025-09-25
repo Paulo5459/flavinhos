@@ -1,0 +1,53 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Lista de Reservas{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h1 class="card-title text-center mb-4">Lista de Reservas</h1>
+        
+        <a href="{% url 'calendario' %}" class="btn btn-primary mb-4">Voltar para o Calendário</a>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Data do Evento</th>
+                        <th>Horário</th>
+                        <th>Status Pagamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reserva in reservas %}
+                    <tr>
+                        <td>{{ reserva.cliente.nome }}</td>
+                        <td>{{ reserva.data_evento|date:"d/m/Y" }}</td>
+                        <td>{{ reserva.horario_inicio|date:"H:i" }} - {{ reserva.horario_fim|date:"H:i" }}</td>
+                        <td>
+                            {% if reserva.sinal_pago < reserva.valor_total %}
+                                <span class="badge bg-warning text-dark">Pendente</span>
+                            {% else %}
+                                <span class="badge bg-success">Pago</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'visualizar_reserva' reserva.id %}" class="btn btn-sm btn-info">Visualizar</a>
+                            <a href="{% url 'editar_reserva' reserva.id %}" class="btn btn-sm btn-info">Editar</a>
+                            <a href="{% url 'excluir_reserva' reserva.id %}" class="btn btn-sm btn-danger">Excluir</a>
+                            {% if reserva.sinal_pago < reserva.valor_total %}
+                                <form action="{% url 'pagar_restante_reserva' reserva.id %}" method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-success">Marcar como Pago</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

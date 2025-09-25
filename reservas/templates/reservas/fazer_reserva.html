@@ -1,0 +1,69 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Fazer Reserva{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h1 class="card-title text-center mb-4">Fazer uma Reserva</h1>
+        
+        {% if messages %}
+            <ul class="messages list-unstyled">
+                {% for message in messages %}
+                    <li class="alert alert-danger">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ form_cliente.errors }}
+            {{ form_reserva.errors }}
+
+            <h2 class="mt-4">Dados do Cliente</h2>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="{{ form_cliente.nome.id_for_label }}">Nome</label>
+                    {{ form_cliente.nome }}
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="{{ form_cliente.email.id_for_label }}">Email</label>
+                    {{ form_cliente.email }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="{{ form_cliente.telefone.id_for_label }}">Telefone</label>
+                {{ form_cliente.telefone }}
+            </div>
+
+            <h2 class="mt-4">Dados da Reserva</h2>
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="{{ form_reserva.data_evento.id_for_label }}">Data do Evento</label>
+                    {{ form_reserva.data_evento }}
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="{{ form_reserva.horario_inicio.id_for_label }}">Início</label>
+                    {{ form_reserva.horario_inicio }}
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="{{ form_reserva.horario_fim.id_for_label }}">Fim</label>
+                    {{ form_reserva.horario_fim }}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="{{ form_reserva.valor_total.id_for_label }}">Valor Total</label>
+                    {{ form_reserva.valor_total }}
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="{{ form_reserva.sinal_pago.id_for_label }}">Sinal Pago</label>
+                    {{ form_reserva.sinal_pago }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">Enviar Reserva</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% if not reserva.pago_integral %}
+<div class="mt-4">
+    <form action="{% url 'pagar_restante_reserva' reserva.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">Marcar Pagamento Restante como Concluído</button>
+    </form>
+</div>
+{% endif %}

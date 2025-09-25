@@ -1,0 +1,15 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Reserva Confirmada{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 text-center">
+        <h1 class="card-title text-success">🎉 Reserva Realizada com Sucesso!</h1>
+        <p class="lead">Agradecemos a sua reserva. Entraremos em contato em breve.</p>
+        <hr>
+        <p>
+            <a href="{% url 'calendario' %}" class="btn btn-primary">Voltar para o Calendário</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

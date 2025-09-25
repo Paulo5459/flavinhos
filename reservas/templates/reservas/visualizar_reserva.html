@@ -1,0 +1,37 @@
+{% extends 'reservas/base.html' %}
+{% block title %}Detalhes da Reserva{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h1 class="card-title text-center mb-4">Detalhes da Reserva</h1>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <p><strong>Nome do Cliente:</strong> {{ reserva.cliente.nome }}</p>
+                <p><strong>Telefone do Cliente:</strong> {{ reserva.cliente.telefone }}</p>
+                <p><strong>Email do Cliente:</strong> {{ reserva.cliente.email }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <p><strong>Data do Evento:</strong> {{ reserva.data_evento|date:"d/m/Y" }}</p>
+                <p><strong>Horário do Evento:</strong> {{ reserva.horario_inicio|date:"H:i" }} - {{ reserva.horario_fim|date:"H:i" }}</p>
+                <p><strong>Valor Total:</strong> R$ {{ reserva.valor_total|stringformat:".2f" }}</p>
+                <p><strong>Sinal Pago:</strong> R$ {{ reserva.sinal_pago|stringformat:".2f" }}</p>
+                <p><strong>Data da Solicitação:</strong> {{ reserva.data_solicitacao|date:"d/m/Y" }}</p>
+                <p><strong>Horário da Solicitação:</strong> {{ reserva.data_solicitacao|date:"H:i" }}</p>
+                {% if reserva.pago_integral %}
+                    <p class="text-success"><strong>Status do Pagamento:</strong> Totalmente Pago</p>
+                {% else %}
+                    <p class="text-danger"><strong>Status do Pagamento:</strong> Saldo Pendente</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <hr>
+        <div class="text-center">
+            <a href="{% url 'lista_reservas' %}" class="btn btn-secondary">Voltar para a Lista</a>
+            <a href="{% url 'editar_reserva' reserva.id %}" class="btn btn-warning">Editar Reserva</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
